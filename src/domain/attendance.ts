@@ -53,8 +53,8 @@ export function applyPendingPenalties(
   let deadline = lastAnchorMs + thresholdMs;
   let penaltiesApplied = 0;
 
-  while (nowMs > deadline && current.biomeIndex > 0) {
-    current = { biomeIndex: current.biomeIndex - 1, pointInBiome: 0 };
+  while (nowMs > deadline && (current.biomeIndex > 0 || current.pointInBiome > 0)) {
+    current = { biomeIndex: Math.max(current.biomeIndex - 1, 0), pointInBiome: 0 };
     penaltiesApplied += 1;
     deadline += thresholdMs;
   }

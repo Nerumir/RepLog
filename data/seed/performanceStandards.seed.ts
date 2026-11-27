@@ -1225,11 +1225,11 @@ export const performanceStandardsSeed: PerformanceStandardSeed[] = [
   ...bracket('dumbbell-good-morning', 'female', 55, 999, 'one_rm_kg', { beginner: 4, novice: 9, intermediate: 15, advanced: 23, elite: 33 }),
 
   // dumbbell-halo
-  ...bracket('dumbbell-halo', 'male', 0, 70, 'one_rm_kg', { beginner: 2, novice: 4, intermediate: 7, advanced: 11, elite: 16 }),
-  ...bracket('dumbbell-halo', 'male', 70, 90, 'one_rm_kg', { beginner: 3, novice: 5, intermediate: 9, advanced: 14, elite: 20 }),
-  ...bracket('dumbbell-halo', 'male', 90, 999, 'one_rm_kg', { beginner: 4, novice: 7, intermediate: 11, advanced: 17, elite: 24 }),
-  ...bracket('dumbbell-halo', 'female', 0, 55, 'one_rm_kg', { beginner: 1, novice: 2, intermediate: 4, advanced: 7, elite: 10 }),
-  ...bracket('dumbbell-halo', 'female', 55, 999, 'one_rm_kg', { beginner: 2, novice: 3, intermediate: 6, advanced: 9, elite: 13 }),
+  ...bracket('dumbbell-halo', 'male', 0, 70, 'one_rm_kg', { beginner: 5, novice: 10, intermediate: 18, advanced: 28, elite: 40 }),
+  ...bracket('dumbbell-halo', 'male', 70, 90, 'one_rm_kg', { beginner: 7, novice: 13, intermediate: 23, advanced: 35, elite: 50 }),
+  ...bracket('dumbbell-halo', 'male', 90, 999, 'one_rm_kg', { beginner: 9, novice: 16, intermediate: 28, advanced: 42, elite: 60 }),
+  ...bracket('dumbbell-halo', 'female', 0, 55, 'one_rm_kg', { beginner: 3, novice: 6, intermediate: 11, advanced: 18, elite: 26 }),
+  ...bracket('dumbbell-halo', 'female', 55, 999, 'one_rm_kg', { beginner: 4, novice: 8, intermediate: 14, advanced: 22, elite: 32 }),
 
   // dumbbell-hammer-curl
   ...bracket('dumbbell-hammer-curl', 'male', 0, 70, 'one_rm_kg', { beginner: 7, novice: 12, intermediate: 18, advanced: 26, elite: 34 }),
