@@ -12,15 +12,6 @@
   "settings": {
     "title": "Settings",
     "editProfile": "Edit profile",
-    "version": {
-      "title": "Version",
-      "unlocked": "✓ Unlimited version unlocked",
-      "freeUsage": "Free version: {{count}}/{{limit}} sessions used.",
-      "codePlaceholder": "Unlock code",
-      "verifying": "Checking...",
-      "validate": "Redeem",
-      "invalidCode": "This code isn't valid."
-    },
     "language": {
       "title": "Language",
       "fr": "Français",
@@ -357,15 +348,6 @@
         "confirmLabel": "Reset"
       }
     }
-  },
-  "premiumGate": {
-    "limitReachedTitle": "Free version limit reached",
-    "trialTitle": "Trial version",
-    "limitReachedMessage": "You've completed your {{limit}} free sessions. The rest of the app (programs, catalog, profile, attendance) stays available, but you need to unlock the unlimited version to start a new session.",
-    "trialMessage": "You're on RepLog's free version: you can try 100% of the features for your first {{limit}} sessions ({{count}}/{{limit}} done so far) before deciding whether it's worth buying.",
-    "unlockWithCode": "Unlock with this code",
-    "haveACode": "I have an unlock code",
-    "later": "Later"
   },
   "programGenerator": {
     "programName": "{{splitLabel}} Program",

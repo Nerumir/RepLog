@@ -11,6 +11,7 @@ import m0006 from './0006_gorgeous_longshot.sql';
 import m0007 from './0007_polite_zarda.sql';
 import m0008 from './0008_condemned_maximus.sql';
 import m0009 from './0009_glorious_scarecrow.sql';
+import m0010 from './0010_sparkling_professor_monster.sql';
 
   export default {
     journal,
@@ -24,7 +25,8 @@ m0005,
 m0006,
 m0007,
 m0008,
-m0009
+m0009,
+m0010
     }
   }
   

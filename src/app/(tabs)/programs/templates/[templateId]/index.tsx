@@ -9,11 +9,9 @@ import { ThemedView } from '@/components/themed-view';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog, type ConfirmDialogRequest } from '@/components/ui/ConfirmDialog';
 import { GameButton } from '@/components/ui/GameButton';
-import { PremiumGateModal } from '@/components/ui/PremiumGateModal';
 import { Colors, Spacing } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useLocalize } from '@/i18n/localize';
-import { usePremiumSessionGate } from '@/hooks/use-premium-session-gate';
 import { listBodyweightOnlyExerciseIds } from '@/db/queries/exercises';
 import { getSessionTemplateDetail } from '@/db/queries/sessionTemplates';
 import { finishWorkoutLog, getActiveWorkoutLog, startWorkoutLog } from '@/db/queries/workoutLogs';
@@ -27,7 +25,6 @@ export default function SessionTemplateDetailScreen() {
   const [template, setTemplate] = useState<Awaited<ReturnType<typeof getSessionTemplateDetail>>>(null);
   const [bodyweightIds, setBodyweightIds] = useState<Set<string>>(new Set());
   const [confirmRequest, setConfirmRequest] = useState<ConfirmDialogRequest | null>(null);
-  const { gate, runGated, dismiss: dismissGate, retryAfterUnlock } = usePremiumSessionGate();
 
   useEffect(() => {
     getSessionTemplateDetail(Number(templateId)).then(setTemplate);
@@ -45,20 +42,18 @@ export default function SessionTemplateDetailScreen() {
       router.push(`/player/${templateId}?workoutLogId=${active.id}`);
       return;
     }
-    await runGated(async () => {
-      if (!active) {
+    if (!active) {
+      await startNewLog();
+      return;
+    }
+    setConfirmRequest({
+      title: t('programDetail.activeSessionDialog.title'),
+      message: t('programDetail.activeSessionDialog.message', { name: active.templateNameSnapshot }),
+      confirmLabel: t('programDetail.activeSessionDialog.confirmLabel'),
+      onConfirm: async () => {
+        await finishWorkoutLog(active.id, 'aborted');
         await startNewLog();
-        return;
-      }
-      setConfirmRequest({
-        title: t('programDetail.activeSessionDialog.title'),
-        message: t('programDetail.activeSessionDialog.message', { name: active.templateNameSnapshot }),
-        confirmLabel: t('programDetail.activeSessionDialog.confirmLabel'),
-        onConfirm: async () => {
-          await finishWorkoutLog(active.id, 'aborted');
-          await startNewLog();
-        },
-      });
+      },
     });
   }
 
@@ -127,13 +122,6 @@ export default function SessionTemplateDetailScreen() {
         />
       </SafeAreaView>
       <ConfirmDialog request={confirmRequest} onDismiss={() => setConfirmRequest(null)} />
-      <PremiumGateModal
-        visible={gate !== null}
-        limitReached
-        completedSessions={gate?.completedSessions ?? 0}
-        onDismiss={dismissGate}
-        onUnlocked={retryAfterUnlock}
-      />
     </ThemedView>
   );
 }

@@ -71,6 +71,13 @@
       "when": 1795124576770,
       "tag": "0009_glorious_scarecrow",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796826144052,
+      "tag": "0010_sparkling_professor_monster",
+      "breakpoints": true
     }
   ]
 }

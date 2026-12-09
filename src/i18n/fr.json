@@ -12,15 +12,6 @@
   "settings": {
     "title": "Réglages",
     "editProfile": "Modifier le profil",
-    "version": {
-      "title": "Version",
-      "unlocked": "✓ Version illimitée débloquée",
-      "freeUsage": "Version gratuite : {{count}}/{{limit}} séances utilisées.",
-      "codePlaceholder": "Code de déblocage",
-      "verifying": "Vérification...",
-      "validate": "Valider",
-      "invalidCode": "Ce code n'est pas valide."
-    },
     "language": {
       "title": "Langue",
       "fr": "Français",
@@ -357,15 +348,6 @@
         "confirmLabel": "Réinitialiser"
       }
     }
-  },
-  "premiumGate": {
-    "limitReachedTitle": "Limite de la version gratuite atteinte",
-    "trialTitle": "Version d'essai",
-    "limitReachedMessage": "Tu as terminé tes {{limit}} séances gratuites. Le reste de l'app (programmes, catalogue, profil, assiduité) reste accessible, mais il faut débloquer la version illimitée pour démarrer une nouvelle séance.",
-    "trialMessage": "Tu es sur la version gratuite de RepLog : tu peux tester 100% des fonctionnalités pendant tes {{limit}} premières séances ({{count}}/{{limit}} déjà faites) avant de décider si ça vaut le coup pour toi de l'acheter.",
-    "unlockWithCode": "Débloquer avec ce code",
-    "haveACode": "J'ai un code de déblocage",
-    "later": "Plus tard"
   },
   "programGenerator": {
     "programName": "Programme {{splitLabel}}",

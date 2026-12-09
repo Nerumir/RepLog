@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'expo-router';
-import { Pressable, StyleSheet, TextInput } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -13,10 +13,8 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import i18n from '@/i18n';
 import { resetAchievements } from '@/db/queries/achievements';
 import { exportAllData, importAllData } from '@/db/queries/backup';
-import { getFreeTierStatus, redeemPremiumCode } from '@/db/queries/premium';
 import { getAppSettings, updateAppSettings, type AppLanguage, type ThemeMode } from '@/db/queries/settings';
 import { resetPerformances } from '@/db/queries/profile';
-import { FREE_SESSION_LIMIT } from '@/domain/premium';
 import type { OneRmFormulaId } from '@/domain/oneRepMax';
 import { exportBackupToFile, pickAndReadBackupFile } from '@/io/backupFile';
 import { useThemeStore } from '@/state/useThemeStore';
@@ -43,19 +41,7 @@ export default function SettingsScreen() {
   const [exporting, setExporting] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importMessage, setImportMessage] = useState<string | null>(null);
-  const [premiumUnlocked, setPremiumUnlocked] = useState(false);
-  const [completedSessions, setCompletedSessions] = useState(0);
-  const [codeInput, setCodeInput] = useState('');
-  const [codeError, setCodeError] = useState<string | null>(null);
-  const [codeSubmitting, setCodeSubmitting] = useState(false);
   const setGlobalThemeMode = useThemeStore((state) => state.setMode);
-
-  function loadPremiumStatus() {
-    getFreeTierStatus().then(({ unlocked, completedSessions: count }) => {
-      setPremiumUnlocked(unlocked);
-      setCompletedSessions(count);
-    });
-  }
 
   useEffect(() => {
     getAppSettings().then((settings) => {
@@ -65,21 +51,7 @@ export default function SettingsScreen() {
       setOneRmFormula(settings.oneRmFormula);
       setDebugModeEnabled(settings.debugModeEnabled);
     });
-    loadPremiumStatus();
   }, []);
-
-  async function handleRedeemCode() {
-    setCodeSubmitting(true);
-    setCodeError(null);
-    const ok = await redeemPremiumCode(codeInput);
-    setCodeSubmitting(false);
-    if (!ok) {
-      setCodeError(t('settings.version.invalidCode'));
-      return;
-    }
-    setCodeInput('');
-    loadPremiumStatus();
-  }
 
   async function handleThemeChange(value: ThemeMode) {
     setThemeMode(value);
@@ -171,46 +143,6 @@ export default function SettingsScreen() {
             </ThemedText>
           </GameButton>
         </Link>
-
-        <ThemedText type="smallBold" style={styles.sectionSpacing}>
-          {t('settings.version.title')}
-        </ThemedText>
-        {premiumUnlocked ? (
-          <ThemedText type="small" themeColor="accent">
-            {t('settings.version.unlocked')}
-          </ThemedText>
-        ) : (
-          <>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('settings.version.freeUsage', { count: completedSessions, limit: FREE_SESSION_LIMIT })}
-            </ThemedText>
-            <ThemedView style={styles.backupRow}>
-              <TextInput
-                value={codeInput}
-                onChangeText={setCodeInput}
-                placeholder={t('settings.version.codePlaceholder')}
-                placeholderTextColor={colors.textSecondary}
-                autoCapitalize="characters"
-                autoCorrect={false}
-                style={[styles.codeInput, { color: colors.text, borderColor: colors.border }]}
-              />
-              <GameButton
-                silent
-                onPress={handleRedeemCode}
-                disabled={codeSubmitting || codeInput.trim().length === 0}
-                style={StyleSheet.flatten([styles.backupButton, { borderColor: colors.accent }])}>
-                <ThemedText type="small" themeColor="accent">
-                  {codeSubmitting ? t('settings.version.verifying') : t('settings.version.validate')}
-                </ThemedText>
-              </GameButton>
-            </ThemedView>
-            {codeError && (
-              <ThemedText type="small" themeColor="danger">
-                {codeError}
-              </ThemedText>
-            )}
-          </>
-        )}
 
         <ThemedText type="smallBold" style={styles.sectionSpacing}>
           {t('settings.language.title')}
